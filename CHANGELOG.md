@@ -4,6 +4,10 @@ Trying to follow the suggestions at [Keep a Change Log](http://keepachangelog.co
 
 ## [3.2.0] Unreleased
 
+### Added
+
+- KDBX 4 files using Argon2id for key derivation can be loaded and saved: new `Encryption.KeyDerivationFunction.ARGON2ID` (`Argon2.getArgon2idInstance()`), alongside `ARGON2`, which is Argon2d. Until now loading such a file, e.g. one created by KeePass or KeePassXC with Argon2id selected, failed with `IllegalArgumentException: Unknown Cipher UUID`
+
 ### Changed
 
 - `Database.supports(Feature)` says which optional features a database has (`DATABASE_NAME`, `AD_HOC_PROPERTIES`, `BINARY_PROPERTIES`, `MULTIPLE_BINARY_PROPERTIES`, `RECYCLE_BIN`, `PROPERTY_VALUE_STRATEGY`); the existing `supports…()` methods still work
